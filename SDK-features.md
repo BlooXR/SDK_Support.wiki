@@ -1,4 +1,0 @@
-## Input system 
-
-### Haptic effect
-
