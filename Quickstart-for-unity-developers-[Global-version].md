@@ -101,7 +101,7 @@ controller profile
 > Tips: After configuration, it is recommended to save and restart the project for development.
 
 ***
-## Create a first OpenXR scene
+## Create the first OpenXR scene
 
 ### Sample Scenes (including controller sample)
 You can download the OpenXR Plugin Samples (as follows) from Unity's package manager and get a quick overview of how to build the basic scene for VR.
