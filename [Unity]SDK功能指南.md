@@ -18,7 +18,7 @@
 #### void InitHaptic()
 
 功能描述：
-* 初始化震动模块，使用AAC功能前，请先运行此初始化方法,此接口将在BxrService内创建3个Player。
+* 初始化震动模块，使用震动效果功能前，请先运行此初始化方法,此接口将在BxrService内创建3个Player。
 
 调用示例:
 ```
