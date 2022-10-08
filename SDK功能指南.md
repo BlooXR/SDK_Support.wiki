@@ -69,4 +69,111 @@ SDKAPI.Instance.PrepareHaptic((int)HandShankID.HANDSHANK_BOTH);
 
 #### void StartHaptic(int index)
 
-功能描述
+功能描述：
+* 振动播放器开始播放
+
+参数|说明
+---|---
+index|左手1，右手2，双手3
+
+调用示例：
+```
+SDKAPI.Instance.StartHaptic((int)HandShankID.HANDSHANK_BOTH);
+```
+
+#### void PauseHaptic(int index)
+
+功能描述：
+* 暂停播放SetDataSource接口指定的he文件，可以通过StartHaptic（）接口从暂停的位置恢复播放。
+
+参数|说明
+---|---
+index|左手1，右手2，双手3
+
+调用示例：
+```
+SDKAPI.Instance.PauseHaptic((int)HandShankID.HANDSHANK_BOTH);
+```
+
+#### void StopHaptic(int index)
+
+功能描述：
+* 停止播放。如果需要再次播放需要重新SetDataSource()。
+
+参数|说明
+---|---
+index|左手1，右手2，双手3
+
+调用示例：
+```
+SDKAPI.Instance.StopHaptic((int)HandShankID.HANDSHANK_BOTH);
+```
+
+#### void UpdateHaptic(int intensity, int freq, int interval, int handShank)
+
+功能描述：
+* 用来调整信号的的强度缩放幅度和间隔。
+
+参数|说明
+-----|------
+intensity|强度缩放比例，范围[0, 255]，255表示信号中标定强度的100%，一般传255
+freq|表示变频，在原有信号基频的基础上加此值，一般传0
+interval|表示循环播放中每次播放结束到下次开始的时间，取值范围大于0
+handShank|左手1；右手2；双手3；
+
+调用示例：
+```
+SDKAPI.Instance.UpdateHaptic(10, 0, 0, (int)HandShankID.HANDSHANK_BOTH);
+```
+
+#### void SeekTo(int millSeconds, int handShank)
+
+功能描述：
+* 搜索到he文件的指定位置，如果当前正处于播放状态，则从该位置继续播放。
+
+参数|说明
+---|-----
+millSeconds|偏离he起始位置的毫秒数
+handShank | 左手1；右手2；双手3；
+
+调用示例：
+```
+SDKAPI.Instance.SeekTo(100, (int)HandShankID.HANDSHANK_BOTH);
+```
+
+#### bool IsPlaying(int index)
+
+功能描述：
+* 判断当前是否正在播放状态。
+
+参数|说明
+---|---
+index|左手1，右手2，双手3
+
+返回值|说明
+---|----
+1| 正在播放状态
+0| 未播放状态
+
+调用示例：
+```
+bool isplaying = SDKAPI.Instance.IsPlaying((int)HandShankID.HANDSHANK_RIGHT);
+```
+
+#### int GetDuration(int index)
+
+功能描述：
+* 返回SetDataSource接口指定的he文件的总时长，单位是毫秒。需要在PrepareHaptic()后调用，才能获取有效的值。
+
+参数|说明
+---|---
+index|左手1，右手2，双手3
+
+返回值|说明
+---|----
+int值|he文件总时长，单位是毫秒
+
+调用示例：
+```
+int duration = SDKAPI.Instance.GetDuration((int)HandShankID.HANDSHANK_BOTH);
+```
