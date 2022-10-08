@@ -1,6 +1,4 @@
-### Rendering
+## Input system 
 
+### Haptic
 
-
-***
-### Input system
