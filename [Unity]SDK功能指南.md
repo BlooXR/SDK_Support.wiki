@@ -11,6 +11,7 @@
 > unity震动测试文件在SDK包中“Assets”文件夹下，测试文件名为“HapticTest.cs”，放置工程中可以直接测试震动效果。
 
 > 目前SDK新增手柄震动API接口，可以连接手柄实现不同的震动特效响应。
+
 >震动API：
 所有API接口都封装在” SDK_API”的namespace中声明的“SDKAPI”单例类，所以在调用接口时只需通过using方法引用“SDK_API”后，获取“SDKAPI”实例后调用响应方法即可。此版本SDK封装有11个API，如下：
 
