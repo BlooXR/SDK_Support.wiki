@@ -49,12 +49,13 @@ Unity编辑器（Unity Editor）须使用2020.3.16及以上版本
     > 如果勾选选项后出现红色感叹号图标，点击该图标后弹出下图提示页面，点击“Fix”或“Edit”选项修改即可
     > ![image](https://user-images.githubusercontent.com/112045530/194694290-296f5f1b-8b4b-43cb-a6cd-4fce117c07d2.png)
 * 点击“XR Plug-in Management“选项下的“OpenXR”选项，切换Android平台，“OpenXR Feature Groups”栏勾选“BlooXR Support”选项。
-    > ![image](https://user-images.githubusercontent.com/112045530/194694335-c3f4959d-beb6-49b1-8251-c1c3344b77c8.png)
+    > ![image](https://user-images.githubusercontent.com/112045530/194696238-c3fe280f-7b68-4c9a-b511-39e44aa6f99c.png)
+
 
     > 如果勾选选项后出现红色感叹号图标，点击该图标后弹出下图提示页面，点击“Fix”或“Edit”选项修改即可
     > ![image](https://user-images.githubusercontent.com/112045530/194694364-976ca186-2c72-4b96-9997-414153e4b838.png)
 
-**> Interaction profiles：BlooXR support 当前仅支持BlooXR touch controller profile以及Oculus touch controller profile。**
+> Interaction profiles： BlooXR support 当前仅支持BlooXR touch controller profile以及Oculus touch controller profile。
 
 
 #### 选择目标平台
