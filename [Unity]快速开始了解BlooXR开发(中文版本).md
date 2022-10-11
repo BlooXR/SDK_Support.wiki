@@ -9,6 +9,8 @@
 Unity编辑器（Unity Editor）须使用2020.3.16及以上版本
 > 注意，下载编辑器版本时，在添加模块窗口处务必勾选Android Build Support 下的所有选项（包括Android SDK&NDK tools，OpenJDK），该操作将帮助你完成所Android 开发所需的环境配置。
 
+<br/>
+
 ***
 
 ##  BLOO XR SDK下载并导入
@@ -24,7 +26,11 @@ Unity编辑器（Unity Editor）须使用2020.3.16及以上版本
 * 导入完成后，你将看到BXR SDK Setting窗口，完成建议配置，勾选点击“Apply”。编辑器将会继续初始化SDK，初始化完毕后关闭相关窗口。
 ![image](https://user-images.githubusercontent.com/112045530/194692019-9c67d172-5eee-4d2f-9d07-568da95348fa.png)
 
-> 导入完成后，请在项目的package manager中确认是否已经安装了OpenXR Plugin以及XR interaction Toolkit（OpenXR Plugin须1.3版本及以上，推荐使用最新版本；XR Interaction Toolkit 推荐使用最新版本2.1.1），通常情况下正确导入BXR SDK后以上两个Plugin应已经安装到推荐版本。
+**注意**
+
+导入完成后，请在项目的package manager中确认是否已经安装了OpenXR Plugin以及XR interaction Toolkit（OpenXR Plugin须1.3版本及以上，推荐使用最新版本；XR Interaction Toolkit 推荐使用最新版本2.1.1），通常情况下正确导入BXR SDK后以上两个Plugin应已经安装到推荐版本。
+
+<br/>
 
 ***
 
@@ -97,7 +103,11 @@ BlooXR应用的目标编译平台是安卓平台。开发应用前，需要在�
     > ![image](https://user-images.githubusercontent.com/112045530/194695707-0eeb2e3c-eb9b-47cf-93a4-b921913d8ec2.png)
 * 将Target API Level 设置为 Automatic (highest installed)
 
-> Tips：配置完成后，建议保存并重新启动工程后进行开发。
+**注意**
+
+配置完成后，建议保存并重新启动工程后进行开发。
+
+<br/>
 
 ***
 
