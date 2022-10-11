@@ -20,7 +20,7 @@ Unity Editor
 * Create the 3D template project using the recommended version of the unity editor.
 * From the **top menu bar**, select **Windows > Package Manager**.
 * In the** Package Manager** window, click** + > Add package from disk.**
-     > package导入时，若出现如下弹窗，点击“Yes”按钮即可；![image](https://user-images.githubusercontent.com/112045530/194691866-31aefb5b-72ff-44e4-ac23-24eca437053c.png)
+     > Click 'Yes' button, if the following prompts: ![image](https://user-images.githubusercontent.com/112045530/194691866-31aefb5b-72ff-44e4-ac23-24eca437053c.png)
 * Select the **package.json file** and import it into the project.
     > When the package is imported, click the "Yes" button if the following prompt.
 ![image](https://user-images.githubusercontent.com/112045530/194691866-31aefb5b-72ff-44e4-ac23-24eca437053c.png)
