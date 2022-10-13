@@ -1,5 +1,7 @@
 ## 输入系统
 
+本指南介绍了BlooXR为开发者提供的手柄交互以及震动功能。
+
 ### 手柄
 
 
@@ -178,3 +180,30 @@ int值|he文件总时长，单位是毫秒
 ```
 int duration = SDKAPI.Instance.GetDuration((int)HandShankID.HANDSHANK_BOTH);
 ```
+
+<br/>
+
+***
+
+## 音效
+
+本指南介绍了在BlooXR中为用户提供空间音效体验的第三方开发资源。
+> BlooXR 推荐使用Google ResonanceAudio
+
+### Unity AudioSource
+
+* 添加AudioSource组件，设置3D音效。
+    * 右键点击创建的Audio Source，选择properties，并设置Spatial Audio
+    * <img width="236" alt="1665649891263_2FCD319B-2367-44e8-8178-0EC2599BDCE0" src="https://user-images.githubusercontent.com/112045530/195544990-d03eb48b-8f92-4da5-9a05-93babe5e6837.png">
+* 在Project Settings-Audio中配置空间音频插件。
+    * 从顶栏中点击打开 Edit-Project Settings，
+    * 选择Audio，设置Spatializer Plugin，如下：
+    * <img width="628" alt="imgAudio03" src="https://user-images.githubusercontent.com/112045530/195551639-9fec663a-f7cd-4d7b-b323-096619656f4a.png">
+
+### Google Resonance Audio插件
+
+Resonance Audio是一个多平台的空间音频SDK，可提供高保真度、强大的空间音频技术，对于VR游戏和视频的真实体验有很大的帮助。 插件下载地址：[Unity—ResonanceAudio](https://resonance-audio.github.io/resonance-audio/develop/unity/getting-started)
+
+
+
+
