@@ -1,8 +1,8 @@
-## 输入系统
+# 输入系统
 
 本指南介绍了BlooXR为开发者提供的手柄交互以及震动功能。
 
-### 手柄
+## 手柄
 
 
 ***
@@ -185,7 +185,9 @@ int duration = SDKAPI.Instance.GetDuration((int)HandShankID.HANDSHANK_BOTH);
 
 ***
 
-## 音效
+# 音效
+
+## 空间音效
 
 本指南介绍了在BlooXR中为用户提供空间音效体验的第三方开发资源。
 > BlooXR 推荐使用Google ResonanceAudio
