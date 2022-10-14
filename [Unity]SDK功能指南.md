@@ -9,13 +9,14 @@
 
 ### 震动效果
 
-> 测试用例：
-> unity震动测试文件在SDK包中“Assets”文件夹下，测试文件名为“HapticTest.cs”，放置工程中可以直接测试震动效果。
+测试用例：
+* unity震动测试文件在SDK包中“Assets”文件夹下，测试文件名为“HapticTest.cs”，放置工程中可以直接测试震动效果。
 
 > 目前SDK新增手柄震动API接口，可以连接手柄实现不同的震动特效响应。
-
 >震动API：
 所有API接口都封装在” SDK_API”的namespace中声明的“SDKAPI”单例类，所以在调用接口时只需通过using方法引用“SDK_API”后，获取“SDKAPI”实例后调用响应方法即可。此版本SDK封装有11个API，如下：
+
+<br/>
 
 #### void InitHaptic()
 
@@ -36,10 +37,37 @@ SDKAPI.Instance.InitHaptic();
 SDKAPI.Instance.ReleaseHaptic();
 ```
 
+#### void SetCustomDataSource(int amplitude, int freq, int duration, int loopCount, int interval, int handShank)
+
+功能描述：
+* 配置振动播放器实例的强度、频率、时长、循环次数等
+> 注意：注意，双手不能取代左右手，系统维护3个震动播放器，三个播放器相互独立，播放双手的震动播放器之前，系统将会强制停止此前设置的所有的单独的左、右手的震动。
+
+参数|说明
+-------|-------
+amplitude| 强度，范围[0, 255]
+freq| 变频，改变原始信号中的基频（原来的基频增加此值），一般传0
+duration| 震动时长，范围[48, 5000]，单位毫秒
+loopCount| 再循环次数，0表示播放完成后不再循环
+interval| 循环间隔，单位毫秒
+handShank|左手1；右手2；双手3
+
+调用示例
+```
+private void testCustomStartHaptic()
+    {
+        SDKAPI.Instance.SetCustomDataSource(255, 0, 3000,4, 2000, (int)HandShankID.HANDSHANK_BOTH);
+        SDKAPI.Instance.PrepareHaptic((int)HandShankID.HANDSHANK_BOTH);
+        SDKAPI.Instance.StartHaptic((int)HandShankID.HANDSHANK_BOTH);
+        Debug.Log("Bxr TestCustomStartHaptic have done");
+    }
+```
+
+
 #### void SetDataSource(string he, int amplitude, int freq, int loopCount, int interval, int handShank)
 
 功能描述：
- * 配置振动播放器实例的数据源、强度、频率等；
+* 配置振动播放器实例的数据源、强度、频率等；
 > 注意：双手不能取代左右手，系统维护3个震动播放器，三个播放器相互独立；播放双手的震动播放器之前，系统将会强制停止此前设置的所有的单独的左、右手的震动。
 
 参数|说明
