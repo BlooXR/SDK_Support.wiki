@@ -6,7 +6,8 @@ Updated：
 * Update BlooXR Controller Haptic APIS:
     * add a new custom haptic data source API: void SetCustomDataSource();
 
-Known issues:
+Known issue:
+
 In the latest BUI version, the unity projects must be built in Multi-pass render mode. The single-pass instanced/Multi-view render mode support will be fixed in the next BUI version.
 
 <br/>
