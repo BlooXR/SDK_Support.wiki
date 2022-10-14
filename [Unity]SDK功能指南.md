@@ -67,7 +67,7 @@ private void testCustomStartHaptic()
 #### void SetDataSource(string he, int amplitude, int freq, int loopCount, int interval, int handShank)
 
 功能描述：
-* 配置振动播放器实例的数据源、强度、频率等；
+* 配置振动播放器实例的数据源（He震动效果文件）、强度、频率等；
 > 注意：双手不能取代左右手，系统维护3个震动播放器，三个播放器相互独立；播放双手的震动播放器之前，系统将会强制停止此前设置的所有的单独的左、右手的震动。
 
 参数|说明
