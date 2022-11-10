@@ -4,7 +4,6 @@
 
 ## 手柄
 
-
 ***
 
 ### 震动效果
@@ -16,9 +15,166 @@
 `IBlooOpenXRHMDPlugin* BlooOpenXRHMDPlugin = IBlooOpenXRHMDPlugin::GetBlooOpenXRHMDInstance();`
 来获取相关实例，之后通过调用实例对应API方法即可实现震动功能。
 
-此版本SDK封装有9个API，如下：
+#### 震动示例：具体操作可参考以下步骤
+1. 创建测试类
+    * 点击编辑器菜单“文件”，选择“新增C++类”创建测试类       
+        * <img width="450" alt="e2aa35bc1d9b9c91c4522682cbc1b2f" src="https://user-images.githubusercontent.com/112045530/201046464-d6149781-0fda-4edc-a97e-42e9c83971f4.png">
+    * 根据自身需要，选择新建测试类所要继承的父类类别（示例中选择了Actor类），根据编辑器提示创建测试类
+        * <img width="450" alt="b9cb759dfe66ac0a635a126f256b110" src="https://user-images.githubusercontent.com/112045530/201046899-2956f0bd-bd57-4f0c-83f9-d7c01284aeaa.png">
+        * <img width="450" alt="3abaeb4f01a421623dd35900bf860ba" src="https://user-images.githubusercontent.com/112045530/201049418-61121f9d-684c-4fbc-b2c2-56a188e784a5.png">
+2. 在工程C++类的build文件中增加BlooXR的依赖模块
+```
+PublicDependencyModuleNames.AddRange(new string[] { "BlooOpenXRHMD" });
+```
+3. 在测试类的cpp文件中引用震动API头文件并调用震动相关方法
+```h
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "MyActor.generated.h"
+
+DECLARE_LOG_CATEGORY_EXTERN(LogBlooOpenXRPluginTest, Log, All);
+
+UCLASS()
+class BLOOOPENXRTEST_API AMyActor : public AActor
+{
+	GENERATED_BODY()
+	
+public:	
+	// Sets default values for this actor's properties
+	AMyActor();
+
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
+
+	void OnSeekCompletedCallBackBoth(int v);
+	void OnPlayerStateChangedCallBackBoth(int v);
+
+public:	
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
+
+};
+
+```
+```cpp
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#include "MyActor.h"
+
+//#include "Logging//LogMacros.h"
+#include "CoreMinimal.h"
+
+DEFINE_LOG_CATEGORY(LogBlooOpenXRPluginTest);
+
+#if PLATFORM_ANDROID
+#include "IBlooOpenXRHMDPlugin.h"
+#endif
+
+// callbacks
+void AMyActor::OnSeekCompletedCallBackBoth(int v)
+{
+	UE_LOG(LogBlooOpenXRPluginTest, Log, TEXT("OnSeekCompletedCallBackBoth %d."), v);
+}
+
+void AMyActor::OnPlayerStateChangedCallBackBoth(int v)
+{
+	UE_LOG(LogBlooOpenXRPluginTest, Log, TEXT("OnPlayerStateChangedCallBackBoth %d."), v);
+}
+
+
+// Sets default values
+AMyActor::AMyActor()
+{
+ 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+}
+
+// Called when the game starts or when spawned
+void AMyActor::BeginPlay()
+{
+	Super::BeginPlay();
+	
+#if PLATFORM_ANDROID
+	IBlooOpenXRHMDPlugin* BlooOpenXRHMDPlugin = IBlooOpenXRHMDPlugin::GetBlooOpenXRHMDInstance();
+	if (BlooOpenXRHMDPlugin != nullptr)
+	{
+		FString HeStr = FString(TEXT("{\
+			\"Metadata\": {\
+			\"Created\": \"2021 - 02 - 23\",\
+				\"Description\" : \"Haptic editor design\",\
+				\"Version\" : 1\
+		},\
+			\"Pattern\" : [\
+			{\
+			\"Event\": {\
+			\"Duration\": 260,\
+				\"Parameters\" : {\
+				\"Curve\": [\
+				{\
+					\"Frequency\": -33,\
+						\"Intensity\" : 0.0,\
+						\"Time\" : 0\
+				},\
+						{\
+							\"Frequency\": 63,\
+							\"Intensity\" : 1.0,\
+							\"Time\" : 44\
+						},\
+						{\
+							\"Frequency\": -5,\
+							\"Intensity\" : 1.0,\
+							\"Time\" : 79\
+						},\
+						{\
+							\"Frequency\": -14,\
+							\"Intensity\" : 0.0,\
+							\"Time\" : 260\
+						}\
+				],\
+					\"Frequency\": 30,\
+						\"Intensity\" : 100\
+			},\
+				\"Type\": \"continuous\",\
+						\"RelativeTime\" : 0\
+		}\
+	}\
+			]\
+}"));
+
+		//FString HeStr = FString(TEXT("{\"Metadata\": {\"Created\": \"2021 - 02 - 23\",\"Description\" : \"Haptic editor design\",\"Version\" : 1},\"Pattern\" : [{\"Event\": {\"Duration\": 260,\"Parameters\" : {\"Curve\": [{\"Frequency\": -33,\"Intensity\" : 0.0,\"Time\" : 0},{\
+		//					\"Frequency\": 63,\"Intensity\" : 1.0,\"Time\" : 44},{\"Frequency\": -5,\"Intensity\" : 1.0,\"Time\" : 79},{\"Frequency\": -14,\"Intensity\" : 0.0,\"Time\" : 260}\"Frequency\": 30,\"Intensity\" : 100},\"Type\": \"continuous\",\"RelativeTime\" : 0}}]}"));
+
+		//BlooOpenXRHMDPlugin->SetDataSource(HeStr, 100, 30, 2, 1000, 3);
+		BlooOpenXRHMDPlugin->SetCustomDataSource(255, 0, 2000, 3, 1000, 3);
+		BlooOpenXRHMDPlugin->PrepareHaptic(3);
+		BlooOpenXRHMDPlugin->StartHaptic(3);
+	}
+	else
+	{
+		UE_LOG(LogBlooOpenXRPluginTest, Error, TEXT("Failed to get IBlooOpenXRHMDPlugin."));
+	}
+#endif
+}
+
+// Called every frame
+void AMyActor::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+}
+
+```
+
 
 <br/>
+
+_**此版本SDK封装有10个API，如下：**_
+
 
 #### void SetCustomDataSource(int amplitude, int freq, int duration, int loopCount, int interval, int handShank)
 
@@ -37,7 +193,7 @@ handShank|左手1；右手2；双手3
 
 调用示例
 ```
-
+BlooOpenXRHMDPlugin->SetCustomDataSource(255, 0, 3000, 2, 1000, 3);
 ```
 
 
@@ -58,7 +214,7 @@ handShank|左手1；右手2；双手3
 
 调用示例:
 ```
-BlooOpenXRHMDPlugin->SetCustomDataSource(255, 0, 3000, 2, 1000, 3);
+BlooOpenXRHMDPlugin->SetDataSource(HapticData, 100, 30, 2, 1000, 3);
 ```
 
 #### void PrepareHaptic(int index)
