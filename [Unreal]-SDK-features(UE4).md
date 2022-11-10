@@ -9,7 +9,7 @@
 > All BlooXR SDK APIs are declared in the " IBlooOpenXRHMDPlugin.h" file. Developers need to reference this header file by `#include "IBlooOpenXRHMDPlugin.h"` when calling APIs, and get the relevant instances in the CPP file that uses the vibrating APIs in
  your project by 
 
-     `IBlooOpenXRHMDPlugin* BlooOpenXRHMDPlugin = IBlooOpenXRHMDPlugin::GetBlooOpenXRHMDInstance();`
+     IBlooOpenXRHMDPlugin* BlooOpenXRHMDPlugin = IBlooOpenXRHMDPlugin::GetBlooOpenXRHMDInstance();
 
 > Then, developers can implement the haptic controller functions by calling the API methods corresponding to these instances.
 
