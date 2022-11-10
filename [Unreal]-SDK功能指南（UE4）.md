@@ -28,7 +28,8 @@ PublicDependencyModuleNames.AddRange(new string[] { "BlooOpenXRHMD" });
 ```
 3. 在测试类的cpp文件中引用震动API头文件并调用震动相关方法
 ```h
-// Fill out your copyright notice in the Description page of Project Settings.
+// This is "MyActor.h" file 这段代码是“MyActor.h”头文件中的代码。
+// Fill out your copyright notice on the Description page of Project Settings.
 
 #pragma once
 
@@ -169,7 +170,6 @@ void AMyActor::Tick(float DeltaTime)
 }
 
 ```
-
 
 <br/>
 
