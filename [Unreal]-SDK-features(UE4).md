@@ -4,10 +4,6 @@
 
 > BLOOXR SDK controller vibration API, can be connected to the controller to achieve different haptic effects responses.
 
-SAMPLE:
-
-- 
-
 ### Vibration API reference：
 
 > All BlooXR SDK APIs are declared in the " IBlooOpenXRHMDPlugin.h" file. Developers need to reference this header file by `#include "IBlooOpenXRHMDPlugin.h"` when calling APIs, and get the relevant instances in the CPP file that uses the vibrating APIs in
@@ -15,13 +11,136 @@ SAMPLE:
 
      `IBlooOpenXRHMDPlugin* BlooOpenXRHMDPlugin = IBlooOpenXRHMDPlugin::GetBlooOpenXRHMDInstance();`
 
-> Then, developers can implement the controller haptic functions by calling the API methods corresponding to these instances.
+> Then, developers can implement the haptic controller functions by calling the API methods corresponding to these instances.
+
+#### The vibration effects sample:
+
+Step 1. Create a test Class
+
+* Click "File", and choose the "New C++ Class" to create the test class
+    * <img width="450" alt="50865bcc1a3745a62886f33db976af72" src="https://user-images.githubusercontent.com/112045530/201063630-07f529d7-3bc9-4d2f-bf26-8adabe12b7a1.png">
+* Choose the Parent Class by your need(in this sample, we choose the Actor Class), and follow the editor's process to create the test Class.
+    * <img width="450" alt="cf108cfa80f25976c47e429cbce47490" src="https://user-images.githubusercontent.com/112045530/201064484-bb59350f-a58a-4816-b8b1-0b0c960852b2.png">
+    * <img width="450" alt="cf108cfa80f25976c47e429cbce47490" src="https://user-images.githubusercontent.com/112045530/201064522-05583206-85b0-4987-a85b-814827bdb62d.png">
+
+Step 2. Add the dependency module in your project's build file:
+
+`PublicDependencyModuleNames.AddRange(new string[] { "BlooOpenXRHMD" });`
+
+Step 3. Reference the "IBlooOpenXRHMDPlugin.h" file and use the vibration APIs:
+
+```cpp
+// Fill out your copyright notice on the Description page of Project Settings.
+
+#include "MyActor.h"
+//#include "Logging//LogMacros.h"
+#include "CoreMinimal.h"
+
+DEFINE_LOG_CATEGORY(LogBlooOpenXRPluginTest);
+
+#if PLATFORM_ANDROID
+#include "IBlooOpenXRHMDPlugin.h"
+#endif
+
+// callbacks
+void AMyActor::OnSeekCompletedCallBackBoth(int v)
+{
+	UE_LOG(LogBlooOpenXRPluginTest, Log, TEXT("OnSeekCompletedCallBackBoth %d."), v);
+}
+
+void AMyActor::OnPlayerStateChangedCallBackBoth(int v)
+{
+	UE_LOG(LogBlooOpenXRPluginTest, Log, TEXT("OnPlayerStateChangedCallBackBoth %d."), v);
+}
+
+
+// Sets default values
+AMyActor::AMyActor()
+{
+ 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+}
+
+// Called when the game starts or when spawned
+void AMyActor::BeginPlay()
+{
+	Super::BeginPlay();
+	
+#if PLATFORM_ANDROID
+	IBlooOpenXRHMDPlugin* BlooOpenXRHMDPlugin = IBlooOpenXRHMDPlugin::GetBlooOpenXRHMDInstance();
+	if (BlooOpenXRHMDPlugin != nullptr)
+	{
+		FString HeStr = FString(TEXT("{\
+			\"Metadata\": {\
+			\"Created\": \"2021 - 02 - 23\",\
+				\"Description\" : \"Haptic editor design\",\
+				\"Version\" : 1\
+		},\
+			\"Pattern\" : [\
+			{\
+			\"Event\": {\
+			\"Duration\": 260,\
+				\"Parameters\" : {\
+				\"Curve\": [\
+				{\
+					\"Frequency\": -33,\
+						\"Intensity\" : 0.0,\
+						\"Time\" : 0\
+				},\
+						{\
+							\"Frequency\": 63,\
+							\"Intensity\" : 1.0,\
+							\"Time\" : 44\
+						},\
+						{\
+							\"Frequency\": -5,\
+							\"Intensity\" : 1.0,\
+							\"Time\" : 79\
+						},\
+						{\
+							\"Frequency\": -14,\
+							\"Intensity\" : 0.0,\
+							\"Time\" : 260\
+						}\
+				],\
+					\"Frequency\": 30,\
+						\"Intensity\" : 100\
+			},\
+				\"Type\": \"continuous\",\
+						\"RelativeTime\" : 0\
+		}\
+	}\
+			]\
+}"));
+
+		//FString HeStr = FString(TEXT("{\"Metadata\": {\"Created\": \"2021 - 02 - 23\",\"Description\" : \"Haptic editor design\",\"Version\" : 1},\"Pattern\" : [{\"Event\": {\"Duration\": 260,\"Parameters\" : {\"Curve\": [{\"Frequency\": -33,\"Intensity\" : 0.0,\"Time\" : 0},{\
+		//					\"Frequency\": 63,\"Intensity\" : 1.0,\"Time\" : 44},{\"Frequency\": -5,\"Intensity\" : 1.0,\"Time\" : 79},{\"Frequency\": -14,\"Intensity\" : 0.0,\"Time\" : 260}\"Frequency\": 30,\"Intensity\" : 100},\"Type\": \"continuous\",\"RelativeTime\" : 0}}]}"));
+
+		//BlooOpenXRHMDPlugin->SetDataSource(HeStr, 100, 30, 2, 1000, 3);
+		BlooOpenXRHMDPlugin->SetCustomDataSource(255, 0, 2000, 3, 1000, 3);
+		BlooOpenXRHMDPlugin->PrepareHaptic(3);
+		BlooOpenXRHMDPlugin->StartHaptic(3);
+	}
+	else
+	{
+		UE_LOG(LogBlooOpenXRPluginTest, Error, TEXT("Failed to get IBlooOpenXRHMDPlugin."));
+	}
+#endif
+}
+
+// Called every frame
+void AMyActor::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+}
+
+```
+
 
 <br/>
 
-The BlooXR integration SDK has 9 vibration APIs, as follows：
-
-<br/>
+_**The BlooXR integration SDK has 10 vibration APIs, as follows：**_
 
 #### void SetCustomDataSource(int amplitude, int freq, int duration, int loopCount, int interval, int handShank)
 
@@ -41,7 +160,7 @@ handShank| Left hand 1; Right hand 2; Both hands 3
 
 Use case：
 ```
-
+BlooOpenXRHMDPlugin->SetCustomDataSource(255, 0, 3000, 2, 1000, 3);
 ```
 
 #### void void SetDataSource(string he, int amplitude, int freq, int loopCount, int interval, int handShank)
@@ -61,7 +180,7 @@ handShank| Left hand 1; Right hand 2; Both hands 3
 
 Use case：
 ```
-BlooOpenXRHMDPlugin->SetCustomDataSource(255, 0, 3000, 2, 1000, 3);
+BlooOpenXRHMDPlugin->SetDataSource(HapticData, 100, 30, 2, 1000, 3);
 ```
 
 <br/>
