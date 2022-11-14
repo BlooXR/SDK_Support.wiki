@@ -327,13 +327,16 @@ int duration = BlooOpenXRHMDPlugin->GetDuration(3);
 
 ## Spatial Audio
 
-This guide introduces VR audio experiences with the 3rd party services in Unity.
+This guide introduces VR audio experiences with the 3rd party services in Unreal.
 > BlooXR recommends using the Google ResonanceAudio
 
-### Unreal AudioSource
+### Download and Build with Google Resonance Audio Plug-ins
 
+Resonance Audio is a multi-platform spatial Audio SDK that provides high-fidelity, powerful spatial Audio technology. It is a great help for real-life VR gaming and video experiences. 
 
+**The download and tutorial link** is https://resonance-audio.github.io/resonance-audio/develop/unreal/getting-started.html
 
-### Google Resonance Audio Plug-ins
+This guide shows you how to set up your development environment and create a spatialized sound effect with the Resonance Audio plugin for Unreal.
 
-Resonance Audio is a multi-platform spatial Audio SDK that provides high-fidelity, powerful spatial Audio technology. It is a great help for real-life VR gaming and video experiences. The download link is https://resonance-audio.github.io/resonance-audio/develop/unreal/getting-started.html
+> Note: You need to set up plugins for the Android Platform.
+
