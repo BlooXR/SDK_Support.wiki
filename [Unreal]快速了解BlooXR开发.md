@@ -36,10 +36,10 @@
 下载并安装Android studio并配置Unreal的Android环境
 - 请参考[虚幻引擎官网指导文档](https://docs.unrealengine.com/4.27/zh-CN/SharingAndReleasing/Mobile/Android/Setup/AndroidStudio/)（注意编辑器版本，选择合适的指导文档，本文以4.27为例）
 
-### 搭建VR项目并导入BLOO XR插件
+## 搭建VR项目并导入BLOO XR插件
 
-#### 创建VR项目
+### 创建VR项目
 
-#### 导入Bloo XR插件
+### 导入Bloo XR插件
 
-#### VR项目设置
+### VR项目设置
