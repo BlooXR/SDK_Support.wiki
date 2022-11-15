@@ -37,13 +37,18 @@
 
 ## 搭建VR项目并导入BLOO XR插件
 
-### 创建VR项目
+### 新建空白项目
 
-Caution：您可以选择创建VR模板项目，可以快速预览并验证BLOO XR的项目配置流程以及VR的基础体验模块。进一步了解虚幻引擎官方的OpenXR VR开发流程，可以参考官方视频教程：<iframe src="//player.bilibili.com/player.html?aid=548511039&bvid=BV1Zq4y1V7J5&cid=423494991&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+> **Note提示**：<br/>您还可以选择创建VR模板项目，以快速验证BLOO XR的项目配置流程并熟悉VR的基础交互场景。深入了解虚幻引擎的OpenXR VR开发流程，可以参考虚幻引擎官方视频教程：[探索OpenXR VR模板](https://www.bilibili.com/video/BV1Zq4y1V7J5/?spm_id_from=333.999.0.0&vd_source=c0b20bd5faad307bc20715f7c64eb81c)
+
+1. 打开Unreal编辑器，在选择或创建新项目页面，点击 “游戏” 并点击 “下一步”
+2. 项目设置
 
 <br/>
 
 ### 导入Bloo XR插件
+
+#### 
 
 <br/>
 
