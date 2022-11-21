@@ -49,11 +49,8 @@ Enable the OpenXR module by following these steps.
     > If the red mark icon appears after checking the OpenXR, click it to bring up the following prompt page, and click "Fix" or "Edit" to modify it
     > ![image](https://user-images.githubusercontent.com/112045530/194694290-296f5f1b-8b4b-43cb-a6cd-4fce117c07d2.png)
 * Click the "OpenXR" option under the "XR Plug-in Management" option, switch the Android platform, and check the "OpenXR Feature Groups" column, check the "BlooXR Support" option.
-    > ![image](https://user-images.githubusercontent.com/112045530/194696238-c3fe280f-7b68-4c9a-b511-39e44aa6f99c.png)
-
-
-    > If the red mark icon appears after checking the option, click it to bring up the following prompt page, and click "Fix" or "Edit" to modify it.
-    > ![image](https://user-images.githubusercontent.com/112045530/194694364-976ca186-2c72-4b96-9997-414153e4b838.png)
+    > ![image](https://user-images.githubusercontent.com/112045530/194696238-c3fe280f-7b68-4c9a-b511-39e44aa6f99c.png)<br/>
+    > If the red mark icon appears after checking the option, click it to bring up the following prompt page, and click "Fix" or "Edit" to modify it.<br/> ![image](https://user-images.githubusercontent.com/112045530/194694364-976ca186-2c72-4b96-9997-414153e4b838.png)
 
 > Interaction profiles: BlooXR support currently only supports BlooXR touch controller profile and Oculus touch controller profile.
 
