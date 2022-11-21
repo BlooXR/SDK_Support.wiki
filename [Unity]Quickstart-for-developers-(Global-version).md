@@ -44,9 +44,8 @@ Enable the OpenXR module by following these steps.
 * From the top menu bar, select _**Edit > Project Settings.**_
 * In the Project Settings window, click the _**XR Plug-in Management > Android Robot icon**_.
 * Check the OpenXR
-    > ![image](https://user-images.githubusercontent.com/112045530/194694269-9b49a9af-3c4c-463f-bb93-fde4bdb68088.png)
-
-    > If the red mark icon appears after checking the OpenXR, click it to bring up the following prompt page, and click "Fix" or "Edit" to modify it
+    > ![image](https://user-images.githubusercontent.com/112045530/194694269-9b49a9af-3c4c-463f-bb93-fde4bdb68088.png)<br/>
+    > If the red mark icon appears after checking the OpenXR, click it to bring up the following prompt page, and click "Fix" or "Edit" to modify it<br/>
     > ![image](https://user-images.githubusercontent.com/112045530/194694290-296f5f1b-8b4b-43cb-a6cd-4fce117c07d2.png)
 * Click the "OpenXR" option under the "XR Plug-in Management" option, switch the Android platform, and check the "OpenXR Feature Groups" column, check the "BlooXR Support" option.
     > ![image](https://user-images.githubusercontent.com/112045530/194696238-c3fe280f-7b68-4c9a-b511-39e44aa6f99c.png)<br/>
