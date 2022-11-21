@@ -2,7 +2,53 @@
 
 本指南介绍了BlooXR为开发者提供的手柄交互以及震动功能。
 
-## 手柄
+## 手柄 Controller
+
+### 输入设置
+
+#### 1. 添加自定义Pawn
+
+在编辑器左侧工具栏拖动“空Pawn”实例至场景中
+<br/> 
+> <img width="500" alt="1668997996308_A88A2A9D-6D1D-4fec-93F1-AA5F9717FF96" src="https://user-images.githubusercontent.com/112045530/202950928-e89ef79a-30aa-4865-b34f-1decac497523.png">
+
+#### 2. 为Pawn添加摄像机组件
+
+点击场景中的Pawn实例，在编辑器右侧的“细节”面板中点击“添加组件”，为Pawn实例添加“摄像机组件”，并将“自动控制玩家”设定为“玩家0”选项。
+> ![lQDPJxbknVoiCojNA4rNAgWwKFpvf5fYVtIDd6DpkoDsAA_517_906](https://user-images.githubusercontent.com/112045530/202951207-09d6397f-196e-4366-b613-4807d2255c27.jpg)
+
+#### 3. 为Pawn添加控制器组件
+
+“细节”面板中点击“添加组件”，添加两个“运动控制器组件”，对应左右手控制器。 
+<br/> 
+> <img width="500" alt="1668998349880_8B319E5D-2EA0-4c96-857F-264BC0D3A81B" src="https://user-images.githubusercontent.com/112045530/202951577-d0966fbf-4aa1-4496-80c2-52f708bfcb92.png">
+
+分别点击添加的“运动控制器组件”，在右侧“细节”面板中找到“运动控制器”栏，将“运动源”分别设置为“Left”和“Right”。
+> ![lQDPJxbkniOYwIrNA77NAgKwjakL103chPQDd6IzKgD0AA_514_958](https://user-images.githubusercontent.com/112045530/202951849-e68a89d1-8102-4f7e-8d1f-307806f8c88c.jpg)
+
+#### 4. 自定义控制器模型
+
+分别点击添加的“运动控制器组件”，然后点击“添加组件”，为每个“运动控制器组件”添加各自的“静态网格体组件”
+> ![1668998446396_1](https://user-images.githubusercontent.com/112045530/202952046-b5e12e4a-090a-4cf6-b173-dbb4e6b4ad21.jpg)
+
+然后点击“静态网格体组件”，找到“静态网格体”栏，选择自定义控制器模型进行更换。
+> ![lQDPJxbknnxoVBfNAwTNAgGwhuwbSTHtQ_wDd6LEssBLAA_513_772](https://user-images.githubusercontent.com/112045530/202952114-95fff696-124e-4df7-acc7-a4cb23032993.jpg)
+
+#### 5. 设置项目输入绑定
+
+在“项目设置”->“引擎”->“输入”设置栏中配置类似如下输入绑定
+> ![lQDPJxbkn_d-OTbNA5LNBoqwKcCN7Crj0e8Dd6UxNUDOAA_1674_914](https://user-images.githubusercontent.com/112045530/202953404-08bf9ec9-4e92-460e-a6c9-df6b02235608.jpg)
+
+> Note 提示：<br/> 此处提供一份默认项目Input配置，可供参考 [input配置参考地址](https://github.com/BlooXR/SDK_Support/blob/main/src/InputDemo.ini)
+
+#### 6. 导入项目DefaultDeviceProfiles配置
+
+在项目工程文件目录下，将DefaultDeviceProfiles.ini文件复制到项目的“Config”文件夹下，重启编辑器使工程加载默认配置:
+> ![lQDPJxbkoHLf8CDNAdDNAoOwmQZOSZ7UvFMDd6X8dcAcAA_643_464](https://user-images.githubusercontent.com/112045530/202953781-b649739b-1d4b-4f65-abd5-63ef3ea3d77e.jpg) <br/> DefaultDeviceProfiles: [配置文件地址](https://github.com/BlooXR/SDK_Support/blob/main/src/DefaultDeviceProfiles.ini)
+
+已经完成导入并配置BlooOpenXR，接下来可以使用BlooOpenXR进行UnrealVR应用开发了
+
+<br/>
 
 ***
 
@@ -352,3 +398,9 @@ int duration = BlooOpenXRHMDPlugin->GetDuration(3);
 
 本指南介绍了在BlooXR中为用户提供空间音效体验的第三方开发资源。
 > BlooXR 推荐使用Google ResonanceAudio
+
+下载并使用Google Resonance Audio Plug-ins：
+
+Resonance Audio是一个多平台的空间音频SDK，可提供高保真度、强大的空间音频技术，对于VR游戏和视频的真实体验有很大的帮助。 插件下载和入门指南地址：[Unreal-Resonance Audio](https://resonance-audio.github.io/resonance-audio/develop/unreal/getting-started.html)。 该指南向将您展示如何设置开发环境并使用 Unreal 的 Resonance Audio 插件创建空间化音效。
+
+> **Caution 注意**: <br/> 需要面向Android平台进行开发和使用改插件
